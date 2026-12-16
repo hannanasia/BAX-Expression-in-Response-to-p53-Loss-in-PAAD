@@ -142,7 +142,7 @@ The self-checks also assess whether both statistical comparisons are returned as
 |Median recorded follow-up |1.3 years |
 |Sample records with deceased vital status |95 |
 
-## Expression landscape
+### Expression landscape
 |Measure |Result |
 |---|---|
 |Number of cancer types examined |12 |
@@ -151,7 +151,7 @@ The self-checks also assess whether both statistical comparisons are returned as
 |PAAD tumour samples |178 |
 |Median BAX expression in PAAD tumours |7.044 |
 
-## Statistical comparisons
+### Statistical comparisons
 |Measure |Tumour versus normal |TP53-mutant versus wild-type |
 |---|---|---|
 |Group A sample size |178 |103 |
