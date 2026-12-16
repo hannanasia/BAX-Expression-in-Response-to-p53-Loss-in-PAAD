@@ -2,6 +2,7 @@
 Investigating whether BAX gene expression responds to loss of p53 function in pancreatic adenocarcinoma (PAAD), and determining the direction and statistical significance of any observed differences using TCGA and GTEx data.
 
 ## Research question: Does BAX expression respond to p53 loss in pancreatic adenocarcinoma (PAAD)?
+
 - Assigned gene: BAX (BCL2-associated X protein)
 - Assigned cancer type: Pancreatic adenocarcinoma (PAAD)
 The TP53 gene encodes p53, a tumour suppressor protein that regulates cellular responses to DNA damage, including cell cycle arrest and apoptosis. BAX is a pro-apoptotic target gene activated by p53. Therefore, reduced BAX expression might be expected in tumours with impaired p53 function. This project investigates whether this expected relationship is detectable in human tumour expression data.
@@ -28,11 +29,12 @@ This notebook investigates BAX expression across cancer types and its relationsh
 The datasets contain de-identified human patient and gene expression data derived from The Cancer Genome Atlas (TCGA) and the Genotype-Tissue Expression (GTEx) Project
 |Data file |Notebook |Description |
 |---|---|---|
-|phenotype_raw_example.csv |Notebook 01 |Clinical and sample-level information including sample identifiers, cancer classifications, follow-up duration, and vital status |
-|phenotype_raw_PAAD.csv |Notebook 01 |Worked clinical dataset used to validate the data cleaning and cohort characterisation functions |
+|phenotype_raw_PAAD.csv |Notebook 01 |Clinical and sample-level information including sample identifiers, cancer classifications, follow-up duration, and vital status |
+|phenotype_raw_example.csv |Notebook 01 |Worked clinical dataset used to validate the data cleaning and cohort characterisation functions |
 |expression_BAX_PAAD.csv |Notebook 02 |Assigned BAX expression dataset containing gene expression measurements, cancer types, tissue classifications, TP53 mutation status, and copy number information |
 |expression_example.csv |Notebook 02 |Worked CDKN1A expression dataset used to validate the analysis functions against known results |
 |variant_lookup.json |Both notebooks | Lookup file used to retrieve the assigned gene and cancer type from the student's Sussex username |
+
 The required datasets are retrieved and loaded through the provided setup cells at the beginning of each notebook. Users do not need to manually download or import the CSV files before executing the notebooks.
 
 The clinical dataset contains deliberately introduced formatting inconsistencies, duplicate records, and missing-value representations, which are addressed during data cleaning.
@@ -65,6 +67,7 @@ The notebooks can be executed using Google Colab or locally using Visual Studio 
 4. Open the desired notebook and select the appropriate Python kernel.
 5. Execute the setup cell and all subsequent cells sequentially.
 6. Review the generated outputs and self-check results
+   
 An internet connection is required when retrieving the datasets through the setup cells.
 
 ## Code design and reproducibility
@@ -129,6 +132,7 @@ Specific outputs include:
 |Highest-ranked cancer type |PAAD |
 |Number of dictionary keys |7 |
 |TP53 expression verdict |"down" |
+
 The self-checks also assess whether both statistical comparisons are returned as dictionaries and whether the verdict belongs to the three permitted classifications.
 
 ## Key findings
@@ -161,6 +165,7 @@ The self-checks also assess whether both statistical comparisons are returned as
 |Median difference |+2.665 |-0.084 |
 |Mann-Whitney U test p-value |2.29 x 10<sup>-56</sup> |0.146 |
 |Statistically significant |Yes |No |
+
 Expression measurements and median differences are reported on the log2(TPM + 0.001) scale. Statistical significance is defined using a threshold of p < 0.05.
 
 ## Biological interpretation and limitations
