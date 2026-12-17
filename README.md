@@ -5,6 +5,7 @@ Investigating whether BAX gene expression responds to loss of p53 function in pa
 
 - Assigned gene: BAX (BCL2-associated X protein)
 - Assigned cancer type: Pancreatic adenocarcinoma (PAAD)
+  
 The TP53 gene encodes p53, a tumour suppressor protein that regulates cellular responses to DNA damage, including cell cycle arrest and apoptosis. BAX is a pro-apoptotic target gene activated by p53. Therefore, reduced BAX expression might be expected in tumours with impaired p53 function. This project investigates whether this expected relationship is detectable in human tumour expression data.
 
 ## Project structure
