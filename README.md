@@ -29,7 +29,7 @@ This notebook investigates BAX expression across cancer types and its relationsh
 This notebook extends the analysis from Notebook 02 to investigate whether the relationship between TP53 mutation status and BAX expression is consistent across different cancer types.
 |Function |Purpose |
 |--|--|
-|compare_Across_cancers() |Compares gene expression between TP53-mutant and wild-type tumours across eligible cancer types, returning sample sizes, median expression differences, p-values, and statistical significance. |
+|compare_across_cancers() |Compares gene expression between TP53-mutant and wild-type tumours across eligible cancer types, returning sample sizes, median expression differences, p-values, and statistical significance. |
 
 A minimum group size of 20 tumour samples was required for both TP53 mutation groups. The analysis also considers the direction and magnitude of expression differences, multiple testing, and the biological implications of the findings.
 
@@ -39,7 +39,7 @@ The datasets contain de-identified human patient and gene expression data derive
 |---|---|---|
 |phenotype_raw_PAAD.csv |Notebook 01 |Clinical and sample-level information including sample identifiers, cancer classifications, follow-up duration, and vital status |
 |phenotype_raw_example.csv |Notebook 01 |Worked clinical dataset used to validate the data cleaning and cohort characterisation functions |
-|expression_BAX_PAAD.csv |Notebook 02 and 03 |Assigned BAX expression dataset containing gene expression measurements, cancer types, tissue classifications, TP53 mutation status, and copy number information |
+|expression_BAX_PAAD.csv |Notebooks 02 and 03 |Assigned BAX expression dataset containing gene expression measurements, cancer types, tissue classifications, TP53 mutation status, and copy number information |
 |expression_example.csv |Notebook 02 |Worked CDKN1A expression dataset used to validate the analysis functions against known results |
 |variant_lookup.json |All three notebooks | Lookup file used to retrieve the assigned gene and cancer type from the student's Sussex username |
 
@@ -49,7 +49,7 @@ The clinical dataset contains deliberately introduced formatting inconsistencies
 
 Gene expression measurements are already transformed to log2(TPM + 0.001); therefore, no additional logarithmic transformation is performed.
 
-Notebook 01 uses a clinical dataset that is independent of the gene expression dataset used in Notebooks 02 and 03. As a result, differences in sample counts between the clinical and expression analyses are expected. All three notebooks can be executed independently, as each contains its own set up cell and retrieves the required datasets.
+Notebook 01 uses a clinical dataset that is independent of the gene expression dataset used in Notebooks 02 and 03. As a result, differences in sample counts between the clinical and expression analyses are expected. All three notebooks can be executed independently, as each contains its own setup cell and retrieves the required datasets.
 
 ## Requirements
 The project uses Python 3 and the following libraries.
@@ -87,7 +87,7 @@ The load_and_clean() function standardises clinical records, handles missing val
 
 The compare_groups() function is reused for both tumour versus normal and TP53-mutant versus wild-type comparisons, ensuring a consistent two-sided Mann-Whitney U test is applied. Missing expression values are excluded, and tumours with unknown TP53 mutation status are excluded from the mutation-status comparison.
 
-The plot_comparison() function combines boxplots with individual sample measurements, a colour-blind friendly colour scheme, and dynamically calculated sample sizes. A fixed random seed of 42 ensures reproducible horizontal scatter, while a figure resolution of 150 dpi and labelled axes improve readability.
+The plot_comparison() function combines boxplots with individual sample measurements, a colour-blind-friendly colour scheme, and dynamically calculated sample sizes. A fixed random seed of 42 ensures reproducible horizontal scatter, while a figure resolution of 150 dpi and labelled axes improve readability.
 
 The run_analysis() function reuses expression_landscape() and compare_groups() rather than duplicating their analytical logic. Both plot_comparison() and run_analysis() accept gene and cancer type arguments, allowing their application to other suitable datasets.
 
@@ -95,7 +95,7 @@ The compare_across_cancers() function reuses the supplied compare_groups() funct
 
 Only tumour samples with known TP53 mutation status and valid expression measurements are included in the cross-cancer comparisons. Results are sorted by ascending p-value to facilitate interpretation.
 
-The cross-cancer visualisation uses a colour-blind friendly colour scheme to distinguish statistically significant and non-significant comparisons, and to highlight the assigned cancer type. The figure title and legend update according to the assigned gene and cancer type, improving reusability across data sets.
+The cross-cancer visualisation uses a colour-blind-friendly colour scheme to distinguish statistically significant and non-significant comparisons, and to highlight the assigned cancer type. The figure title and legend update according to the assigned gene and cancer type, improving reusability across datasets.
 
 ## Testing and Validation
 The analytical functions in Notebooks 01 and 02 are validated using the supplied self-check cells, which assess function correctness against known outputs from the worked examples.
@@ -231,9 +231,9 @@ Median expression differences were calculated as TP53-mutant minus TP53-wild-typ
 COAD and GBM showed the largest reductions in median BAX expression, whereas PAAD showed a smaller, non-significant reduction (-0.084, p = 0.146). 
 
 ## Biological interpretation and limitations
-The slightly lower expression of BAX in TP53-mutant tumours is directionally consistent with its biological role as a p53-activated target gene. However the statistical analysis provides insufficient evidence to support a detectable association between TP53 mutation status and BAX expression in PAAD.
+The slightly lower expression of BAX in TP53-mutant tumours is directionally consistent with its biological role as a p53-activated target gene. However, the statistical analysis provides insufficient evidence to support a detectable association between TP53 mutation status and BAX expression in PAAD.
 
-The absence of statistical significance does not demonstrate the absence of a biological effect. Furthermore TP53 mutation is used as an indicator of potential p53 dysfunction rather than a direct measurement of functional p53 loss.
+The absence of statistical significance does not demonstrate the absence of a biological effect. Furthermore, TP53 mutation is used as an indicator of potential p53 dysfunction rather than a direct measurement of functional p53 loss.
 
 The final classification is therefore "no change", representing no statistically detectable difference rather than proof of identical expression.
 
@@ -241,12 +241,12 @@ The cross-cancer analysis provides a wider biological context for the PAAD findi
 
 However, differences in sample sizes and expression variability may influence the statistical power of individual comparisons. Differences in statistical significance alone cannot establish that the underlying biological effects differ between cancer types.
 
-Performing 12 statistical comparisons also increases the likelihood or obtaining significant results by chance. At a significance threshold of 0.05, an average of 0.6 false positives would be expected if there were no genuine associations across all 12 cancer types. As no correlation for multiple testing was applied, the findings for STAD and LUAD should be interpreted with greater caution than those for COAD and GBM.
+Performing 12 statistical comparisons also increases the likelihood of obtaining significant results by chance. At a significance threshold of 0.05, an average of 0.6 false positives would be expected if there were no genuine associations across all 12 cancer types. As no correction for multiple testing was applied, the findings for STAD and LUAD should be interpreted with greater caution than those for COAD and GBM.
 
 Other factors that may influence BAX expression, such as gene copy number and alternative regulatory pathways, were not investigated.
 
 ## Final conclusion
-Although BAX expression was slightly lower in TP53-mutant than in TP53-wild-type PAAD tumours (median difference = 0.084 log2 TPM, p = 0.146), there remains insufficient evidence that BAX expression responds to p53 loss in PAAD, whilst the predominantly lower expression observed across other cancer types is consistent with its role as a p53-activated target gene and suggests that this relationship may depend upon the biological context of each cancer type.
+Although BAX expression was slightly lower in TP53-mutant than in TP53-wild-type PAAD tumours (median difference = -0.084 log2 (TPM + 0.001), p = 0.146), there remains insufficient evidence that BAX expression responds to p53 loss in PAAD, whilst the predominantly lower expression observed across other cancer types is consistent with its role as a p53-activated target gene and suggests that this relationship may depend upon the biological context of each cancer type.
 
 ## References 
 The results are based upon data generated by the TCGA Research Network: https://www.cancer.gov/tcga.
