@@ -242,7 +242,7 @@ The cross-cancer analysis provides a wider biological context for the PAAD findi
 
 However, differences in sample sizes and expression variability may influence the statistical power of individual comparisons. Differences in statistical significance alone cannot establish that the underlying biological effects differ between cancer types.
 
-Performing 12 statistical comparisons also increases the likelihood of obtaining significant results by chance. At a significance threshold of 0.05, an average of 0.6 false positives would be expected if there were no genuine associations across all 12 cancer types. As no correction for multiple testing was applied, the findings for STAD and LUAD should be interpreted with greater caution than those for COAD and GBM.
+Performing 12 statistical comparisons also increases the likelihood of obtaining significant results by chance. At a significance threshold of 0.05, an average of 0.6 false positives would be expected if there were no genuine associations across all 12 cancer types. As no correction for multiple testing was applied, the findings for STAD and LUAD should be interpreted with greater caution, as their p-values were closer to the significance threshold of 0.05 than those for COAD and GBM, which showed stronger statistical evidence of an association.
 
 Other factors that may influence BAX expression, such as gene copy number and alternative regulatory pathways, were not investigated.
 
