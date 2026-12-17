@@ -10,7 +10,7 @@ The TP53 gene encodes p53, a tumour suppressor protein that regulates cellular r
 ## Project structure
 
 ### Notebook 01: Patient data cleaning and cohort characterisation
-This notebook processes clinical data and summarises the characteristics of the assigned cancer cohort 
+This notebook processes clinical data and summarises the characteristics of the assigned cancer cohort.
 |Function |Purpose |
 |---|---|
 |load_and_clean() |Cleans and standardises patient and sample data, handles missing values, extracts patient identifiers, and removes duplicate sample records |
@@ -34,7 +34,7 @@ This notebook extends the analysis from Notebook 02 to investigate whether the r
 A minimum group size of 20 tumour samples was required for both TP53 mutation groups. The analysis also considers the direction and magnitude of expression differences, multiple testing, and the biological implications of the findings.
 
 ## Data sources and input files
-The datasets contain de-identified human patient and gene expression data derived from The Cancer Genome Atlas (TCGA) and the Genotype-Tissue Expression (GTEx) Project
+The datasets contain de-identified human patient and gene expression data derived from The Cancer Genome Atlas (TCGA) and the Genotype-Tissue Expression (GTEx) Project.
 |Data file |Notebook |Description |
 |---|---|---|
 |phenotype_raw_PAAD.csv |Notebook 01 |Clinical and sample-level information including sample identifiers, cancer classifications, follow-up duration, and vital status |
@@ -62,7 +62,7 @@ The project uses Python 3 and the following libraries.
 
 ## How to run the project
 The notebooks can be executed using Google Colab or locally using Visual Studio Code with Jupyter support.
-Although all three notebooks can be executed independently, running them in numerical order is recommended to follow the progression from clinical cohort characterisation, to gene expression analysis, and the cross-cancer extension
+Although all three notebooks can be executed independently, running them in numerical order is recommended to follow the progression from clinical cohort characterisation, to gene expression analysis, and the cross-cancer extension.
 Notebook 03 contains the completed Option C extension, which builds upon the biological findings from Notebook 02 without needing to run it beforehand.
 ### Google Colab
 1. Download the notebooks from this GitHub repository.
